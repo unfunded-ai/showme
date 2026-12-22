@@ -27,10 +27,14 @@ Test a private link with an invited account. Anyone can forward a link. To updat
 
 Choose **Save project** before leaving. Each visit starts fresh. On a shared device, select **Finish and clear** to remove the open project from the tab. Files you saved stay on the device. Anyone with the file can read it, including photos and recordings. ShowMe does not host them. A printed code carries a short note or an existing link. Share only the intended PDF or video, never the project backup.
 
+## What is counted
+
+On unfunded.ai itself, Cloudflare counts page views, without cookies, and opening ShowMe, making a PDF and printing each ask for one empty address (`/opened/showme`, `/count/showme-pdf`, `/count/showme-guide`, `/count/showme-print`), so they can be counted. Nothing you typed is in it. A copy anywhere else does neither. How unfunded.ai counts: [Privacy](https://unfunded.ai/license/#privacy).
+
 ## License
 
-Free for personal use under the [PolyForm Noncommercial license](LICENSE). See [third-party notices](THIRD-PARTY.txt) and [unfunded.ai/license](https://unfunded.ai/license/).
+Free (PolyForm Noncommercial 1.0.0, with one added permission): use it to make labels for your own home, work or business; read it, change it, share it, just don't sell the app. See [LICENSE](LICENSE), [third-party notices](THIRD-PARTY.txt) and [unfunded.ai/license](https://unfunded.ai/license/).
 
 ---
 
-<p align="center">Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a> · free apps, with open code</p>
+<p align="center">Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a> · free apps, with open code. Real software by one person. AI writes the code: <a href="https://unfunded.ai/about/">how it is made</a>.</p>

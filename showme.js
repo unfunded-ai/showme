@@ -808,7 +808,7 @@ function Ay({
     try {
       const pdf = await smGuidePdf(local.title,smLocalRows(local,v.current).rows);
       if (!m.current?.isConnected) return;
-      np(pdf, (smES ? "ShowMe-guia-" : "ShowMe-guide-") + new Date().toISOString().slice(0,10) + ".pdf");
+      useCount("count/showme-guide"), np(pdf, (smES ? "ShowMe-guia-" : "ShowMe-guide-") + new Date().toISOString().slice(0,10) + ".pdf");
       setExported(true);
     } catch (error) {
       x(smMessage(error,"Could not save the guide PDF. Try fewer or smaller photos."));
@@ -1298,6 +1298,10 @@ endobj
 startxref
 `+p+`
 %%EOF`,new TextEncoder().encode(d)}const smDownloads = new Set();
+// unfunded.ai counts openings, PDFs and prints: the page asks for one empty address, and nothing you typed is in it.
+// Only on unfunded.ai: a copy of this app anywhere else counts nothing.
+function useCount(w){if(/(^|\.)unfunded\.ai$/.test(location.hostname))try{new Image().src='/'+w;}catch(e){}}
+useCount('opened/showme');
 
 function np(blob, name) {
   const a = document.createElement("a");
@@ -2545,6 +2549,7 @@ function smPrintSheets(job) {
   smPrintJob = {root, mount, style};
   Qy().flushSync(() => root.render(job.pages.map((_, index) =>
     pv.jsx(PM, {job, index, printing:true}, index))));
+  useCount("count/showme-print");
   window.print();
 }
 function rp() {
@@ -2685,7 +2690,7 @@ function rp() {
         "-" +
         new Date().toISOString().slice(0, 10) +
         ".pdf";
-      (np(new Blob([Dy(E)], { type: "application/pdf" }), b),
+      (np(new Blob([Dy(E)], { type: "application/pdf" }), b), useCount("count/showme-pdf"),
         u(
           "Print at actual size (100%) on " +
             (E.sheet.avery ? "4 \xD7 6 inch sheets." : "US Letter paper."),
