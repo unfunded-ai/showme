@@ -1303,7 +1303,24 @@ startxref
 function useCount(w){if(/(^|\.)unfunded\.ai$/.test(location.hostname))try{new Image().src='/'+w;}catch(e){}}
 useCount('opened/showme');
 
+// (2 Jan 2027) Opened from its icon on an iPhone or iPad there is no downloads list to find a file in, so the phone's own menu takes it ("Save to
+// Files", AirPrint, a message). Closing that menu without choosing counts as not saved. If the menu can't take the file, it downloads as before.
 function np(blob, name) {
+  if (navigator.standalone === true && typeof navigator.canShare === "function") {
+    const file = new File([blob], name, {type: blob.type || "application/octet-stream"});
+    let can = false;
+    try { can = navigator.canShare({files: [file]}); } catch {}
+    if (can) {
+      navigator.share({files: [file]}).catch(error => {
+        if (error?.name !== "AbortError") return smDownload(blob, name);
+        if (/\.showme$/.test(name)) smDirty = true;
+      });
+      return;
+    }
+  }
+  smDownload(blob, name);
+}
+function smDownload(blob, name) {
   const a = document.createElement("a");
   const address = URL.createObjectURL(blob);
   smDownloads.add(address);

@@ -8,7 +8,7 @@
 
 ## Make a label
 
-1. Open ShowMe on your phone, tablet or computer. To use this copy, keep the files together and open `index.html` in Safari, Chrome, Firefox or Edge.
+1. Install ShowMe on your phone, tablet or computer: press **Get ShowMe** at [unfunded.ai/showme](https://unfunded.ai/showme/) and open it from its new icon. To use this copy instead, keep the files together and open `index.html` in Safari, Chrome, Firefox or Edge.
 2. Choose **Make my own** for a blank guide or tap an example to adapt it. Only the guide you save goes on your first sheet.
 3. Name your guide. Use **Offline text** for a short note or **Direct link** for a video or manual. ShowMe picks a matching icon when it can. Tap the symbol to search or browse by category. Uncheck **Print icon on label** to leave it off.
 4. Choose **Save guide**. Use **Add guide** for another label.
@@ -29,7 +29,7 @@ Choose **Save project** before leaving. Each visit starts fresh. On a shared dev
 
 ## What is counted
 
-On unfunded.ai itself, Cloudflare counts page views, without cookies, and opening ShowMe, making a PDF and printing each ask for one empty address (`/opened/showme`, `/count/showme-pdf`, `/count/showme-guide`, `/count/showme-print`), so they can be counted. Nothing you typed is in it. A copy anywhere else does neither. How unfunded.ai counts: [Privacy](https://unfunded.ai/license/#privacy).
+On unfunded.ai itself, and in the app installed from showme.unfunded.ai, Cloudflare counts page views, without cookies, and opening ShowMe, making a PDF and printing each ask for one empty address (`/opened/showme`, `/count/showme-pdf`, `/count/showme-guide`, `/count/showme-print`), so they can be counted. Nothing you typed is in it. A copy anywhere else does neither. How unfunded.ai counts: [Privacy](https://unfunded.ai/license/#privacy).
 
 ## License
 
